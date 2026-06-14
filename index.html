@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Савелий & Алина | Свадебное приглашение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+            background: #fdf9f5;
+            line-height: 1.5;
+            color: #2e241f;
+            font-weight: 500;
+        }
+
+        /* Подключаем изящный шрифт с засечками для элегантности */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+        /* Фоновый слой с картинкой (полупрозрачный overlay для читаемости) */
+        .hero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://img.magnific.com/premium-photo/mock-up-composition-white-flowers-rustic-style_81863-893.jpg?semt=ais_hybrid&w=740');
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            opacity: 0.2;
+            z-index: -2;
+        }
+
+        /* нежная дымка с легким градиентом */
+        .overlay-soft {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 30%, rgba(255,248,240,0.7), rgba(245, 235, 225, 0.9));
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2.5rem 1.8rem 5rem;
+            position: relative;
+        }
+
+        /* карточки с мягкой тенью и нежным фоном — увеличенный паддинг */
+        .card {
+            background: rgba(255, 252, 248, 0.94);
+            backdrop-filter: blur(4px);
+            border-radius: 2.4rem;
+            padding: 2.5rem 2.2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(225, 200, 180, 0.6);
+        }
+
+        /* заголовки и текст — крупнее и выразительнее */
+        .names {
+            text-align: center;
+            font-size: 5.2rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #69432c;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            word-break: keep-all;
+        }
+        .ampersand {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 6rem;
+            display: inline-block;
+            margin: 0 0.3rem;
+            background: linear-gradient(135deg, #a2724e, #c9926b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .sub-invite {
+            text-align: center;
+            font-size: 1.45rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #b1845f;
+            margin-top: 0.2rem;
+            border-top: 1px solid #e3d2c2;
+            display: inline-block;
+            width: auto;
+            padding-top: 0.9rem;
+            font-weight: 500;
+        }
+
+        .invite-line {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .greeting {
+            font-size: 1.7rem;
+            font-style: italic;
+            color: #8a5e40;
+            text-align: center;
+            margin-bottom: 1.3rem;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .main-text {
+            font-size: 1.4rem;
+            color: #3e2d23;
+            margin: 1.3rem 0;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fbefdf 0%, #fbefdf 40%, transparent 60%);
+            padding: 0 0.3rem;
+            font-weight: 600;
+        }
+
+        .details-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin: 1.8rem 0;
+        }
+        .detail-item {
+            flex: 1;
+            min-width: 200px;
+            background: #fffbf7;
+            padding: 1.2rem 0.8rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: 1px solid #f0e0d2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .detail-label {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: #bc8865;
+            margin-bottom: 0.4rem;
+        }
+        .detail-value {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-top: 0.3rem;
+            color: #4f2f1d;
+        }
+        .address-line {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+
+        .btn-map {
+            display: inline-block;
+            background: #e7d4c4;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #553b29;
+            margin-top: 0.8rem;
+            transition: 0.2s;
+            border: 1px solid #dcc2ab;
+            font-family: inherit;
+        }
+        .btn-map:hover {
+            background: #dbcabb;
+            color: #2f241d;
+            transform: scale(0.98);
+        }
+
+        .schedule {
+            list-style: none;
+            margin: 1.6rem 0;
+        }
+        .schedule li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eedbcb;
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+        .time {
+            font-weight: 700;
+            color: #b26a3c;
+            font-size: 1.4rem;
+        }
+
+        .dresscode, .gift-block {
+            text-align: center;
+        }
+        .dresscode p, .gift-block p {
+            font-size: 1.3rem;
+            margin-top: 0.8rem;
+        }
+        .gift-quote {
+            font-style: italic;
+            background: #f9efe7;
+            padding: 1.5rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            line-height: 1.45;
+        }
+
+        /* Форма */
+        .form-wrapper {
+            margin-top: 1rem;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -8px rgba(0,0,0,0.12);
+            background: white;
+        }
+        iframe {
+            width: 100%;
+            height: 960px;
+            border: none;
+            display: block;
+        }
+
+        .rsvp-note {
+            background: #efe2d8;
+            border-radius: 2rem;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #573f2f;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* НОВЫЙ БЛОК ТЕХНИЧЕСКАЯ ПОДДЕРЖКА */
+        .support-card {
+            background: rgba(250, 243, 236, 0.96);
+            text-align: center;
+            border-left: 5px solid #c6a27e;
+        }
+        .support-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #825b3e;
+            margin-bottom: 1rem;
+        }
+        .support-name {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #704c33;
+            margin: 0.5rem 0 0.2rem;
+        }
+        .support-contact {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: #fff2e9;
+            display: inline-block;
+            padding: 0.3rem 1.4rem;
+            border-radius: 60px;
+            margin: 0.8rem 0;
+            letter-spacing: 0.5px;
+        }
+        .support-note {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #a57355;
+            margin-top: 0.5rem;
+            border-top: 1px dashed #e0cbbc;
+            padding-top: 1rem;
+        }
+
+        hr {
+            margin: 1.6rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #decbbd, transparent);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #b08764;
+            margin-top: 2.5rem;
+            font-weight: 500;
+        }
+
+        h3 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #70462b;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.5rem 1.2rem 3rem;
+            }
+            .names {
+                font-size: 3.3rem;
+            }
+            .ampersand {
+                font-size: 4rem;
+            }
+            .card {
+                padding: 1.8rem;
+            }
+            .details-grid {
+                flex-direction: column;
+            }
+            .detail-value {
+                font-size: 1.2rem;
+            }
+            .schedule li {
+                font-size: 1rem;
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+            .time {
+                font-size: 1.2rem;
+            }
+            .main-text, .greeting {
+                font-size: 1.25rem;
+            }
+            .support-contact {
+                font-size: 1.2rem;
+                word-break: break-word;
+            }
+            iframe {
+                height: 1080px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="hero-bg"></div>
+<div class="overlay-soft"></div>
+
+<div class="container">
+
+    <!-- Главный заголовок (крупно) -->
+    <div class="card" style="background: rgba(255,252,245,0.96);">
+        <div class="names">
+            САВЕЛИЙ <span class="ampersand">&</span> АЛИНА
+        </div>
+        <div class="invite-line">
+            <div class="sub-invite">приглашают Вас на свадьбу</div>
+        </div>
+    </div>
+
+    <!-- Обращение и тёплые слова (увеличенный шрифт) -->
+    <div class="card">
+        <div class="greeting">
+            ✧ Одна любовь на двоих, одна жизнь на двоих<br> и один самый важный день. ✧
+        </div>
+        <div class="main-text">
+            Дорогие друзья и Родные!<br>
+            Мы ждём вас, чтобы вместе сделать его по-настоящему особенным.
+        </div>
+    </div>
+
+    <!-- Время, место, карта -->
+    <div class="card">
+        <div class="details-grid">
+            <div class="detail-item">
+                <div class="detail-label">📅 Дата</div>
+                <div class="detail-value">Четверг, 27 Августа 2026</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">⏰ Сбор гостей</div>
+                <div class="detail-value">16:00</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">🍽 Локация</div>
+                <div class="detail-value">Кафе "Империя"</div>
+                <div class="address-line">ул. Мира, 2Б, п.г.т. Медведево</div>
+                <a href="https://yandex.ru/maps/org/imperiya/73220943375/?ll=47.817997%2C56.627649&z=16" target="_blank" class="btn-map">🗺 Открыть карту</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Программа дня -->
+    <div class="card">
+        <h3>✨ Программа дня ✨</h3>
+        <ul class="schedule">
+            <li><span class="time">16:00</span><span>Сбор гостей, встречаем вас с теплом</span></li>
+            <li><span class="time">16:30</span><span>Торжественное начало банкета</span></li>
+            <li><span class="time">23:00</span><span>Завершение вечера, финальные ноты счастья</span></li>
+        </ul>
+    </div>
+
+    <!-- Дресс-код (увеличенный блок) -->
+    <div class="card dresscode">
+        <h3>👗 Дресс-код</h3>
+        <p style="font-size: 1.35rem; max-width: 85%; margin: 0.8rem auto 0;">У нас не будет строгих правил к одежде. Мы хотим, чтобы этот вечер стал для вас таким же уютным и радостным, как и для нас. Чувствуйте себя собой и дарите улыбки!</p>
+    </div>
+
+    <!-- Подарки (увеличенный) -->
+    <div class="card gift-block">
+        <h3>💝 О подарках</h3>
+        <div class="gift-quote" style="font-size: 1.3rem;">
+            Мы уже нашли друг друга, а теперь мечтаем найти свой уютный уголок (или: исполнить общее желание).<br><br>
+            Если захотите нас порадовать — поддерживайте наш семейный бюджет.<br>
+            <span style="font-size: 1.1rem; display: inline-block; margin-top: 0.6rem;">Спасибо за понимание и тепло.</span>
+        </div>
+    </div>
+
+    <!-- Анкета для гостей (форма Google) + дедлайн -->
+    <div class="card">
+        <div style="text-align: center;">
+            <h3>📝 Анкета гостя</h3>
+            <div class="rsvp-note">
+                Будем признательны, если Вы подтвердите своё присутствие <strong>до 1 Августа 2026 года</strong>.
+            </div>
+        </div>
+
+        <!-- Интеграция Google формы (точная ссылка из задания) -->
+        <div class="form-wrapper">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdgAoeu8zXjLCiIUlPze6WOe2ClqbbsJtVZgmyG_b96fbO1Vg/formResponse?embedded=true" width="100%" height="960" frameborder="0" marginheight="0" marginwidth="0">Загрузка…</iframe>
+        </div>
+        <p style="font-size: 0.85rem; text-align: center; margin-top: 1rem; color: #ab8a72;">
+            ✨ Если форма отображается некорректно, <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgAoeu8zXjLCiIUlPze6WOe2ClqbbsJtVZgmyG_b96fbO1Vg/viewform" target="_blank" style="color:#b47c55; font-weight: 500;">откройте её в новой вкладке</a>
+        </p>
+        <hr>
+        <div style="font-size: 1rem; color:#9e7a62; text-align: center; font-weight: 500;">
+            <span>📌 Вопросы анкеты:</span><br>
+            • Имя и Фамилия &nbsp;|&nbsp; • Присутствие &nbsp;|&nbsp; • Ваши пожелания по алкоголю
+        </div>
+    </div>
+
+    <!-- НОВЫЙ РАЗДЕЛ: ТЕХНИЧЕСКАЯ ПОДДЕРЖКА СВАДЬБЫ -->
+    <div class="card support-card">
+        <div class="support-title">📞 Техническая поддержка свадьбы</div>
+        <div class="support-name">Ольга Валентиновна (мама жениха)</div>
+        <div class="support-contact">📱 +7 917 702-07-10</div>
+        <div class="support-note">
+            🌸 Доступна в любом мессенджере 🌸<br>
+            <span style="font-size: 1rem;">Просьба не беспокоить виновников торжества глупыми вопросами.<br> Они заняты важным делом — женятся.</span>
+        </div>
+    </div>
+
+    <footer>
+        Савелий & Алина ♡ 27 августа 2026
+    </footer>
+</div>
+
+<!-- Скрипт для адаптации высоты iframe и небольших улучшений -->
+<script>
+    (function() {
+        const iframes = document.querySelectorAll('iframe');
+        if(iframes.length) {
+            const adjustIframeHeight = () => {
+                if(window.innerWidth <= 640) {
+                    iframes.forEach(iframe => {
+                        iframe.style.height = '1100px';
+                    });
+                } else {
+                    iframes.forEach(iframe => {
+                        iframe.style.height = '960px';
+                    });
+                }
+            };
+            adjustIframeHeight();
+            window.addEventListener('resize', adjustIframeHeight);
+        }
+    })();
+</script>
+</body>
+</html>
+```
